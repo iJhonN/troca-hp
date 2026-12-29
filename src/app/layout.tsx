@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: "Mural de Trocas — Coleção de 44 Cartas",
   description:
     "Organize sua coleção de 44 cartas, marque repetidas e encontre colecionadores para trocar pela DM do TikTok.",
+  icons: {
+    apple: "/icone_300x300.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

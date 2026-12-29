@@ -1,9 +1,23 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowLeftRight, BookOpen, LogIn, Sparkles } from "lucide-react";
+import { ArrowLeftRight, BookOpen, LogIn } from "lucide-react";
 import { getCurrentUserWithProfile } from "@/lib/supabase/album";
 import { LogoutButton } from "./LogoutButton";
 import { MobileBottomNav } from "./MobileBottomNav";
+
+function BrandMark() {
+  return (
+    <Image
+      src="/icone_300x300.png"
+      alt="Mural de Trocas"
+      width={28}
+      height={28}
+      priority
+      className="h-7 w-7 shrink-0 rounded-lg object-cover ring-1 ring-white/15"
+    />
+  );
+}
 
 async function HeaderAuthActions() {
   const user = await getCurrentUserWithProfile();
@@ -53,9 +67,7 @@ export function SiteHeader() {
             href="/"
             className="flex items-center gap-2 text-sm font-bold tracking-tight text-[#f6efe4]"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#f3ead6]/15 text-[#e8cb8e] ring-1 ring-[#e8cb8e]/30">
-              <Sparkles className="h-3.5 w-3.5" />
-            </span>
+            <BrandMark />
             <span>Mural de Trocas</span>
           </Link>
 
