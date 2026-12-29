@@ -78,8 +78,8 @@ export function AuthForm({ turnstileSiteKey }: AuthFormProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md px-4 sm:px-0">
-      <div className="rounded-[28px] border border-white/10 bg-[#2a1c26]/95 p-6 shadow-2xl sm:p-8">
+    <div className="mx-auto w-full max-w-md px-3 sm:px-0">
+      <div className="rounded-[28px] border border-white/10 bg-[#2a1c26]/95 p-5 shadow-2xl sm:p-8">
         <div className="mb-6 grid grid-cols-2 rounded-full bg-[#1a1017] p-1">
           <button
             type="button"
@@ -158,7 +158,7 @@ export function AuthForm({ turnstileSiteKey }: AuthFormProps) {
                 placeholder="seu.usuario"
                 value={handle}
                 onChange={(e) => setHandle(e.target.value)}
-                className="w-full rounded-2xl border border-white/10 bg-[#1a1017] py-3 pr-4 pl-8 text-sm text-[#fbf6ed] placeholder:text-[#7e6d77] outline-none transition focus:border-[#e6c999]/60"
+                className="w-full rounded-2xl border border-white/10 bg-[#1a1017] py-3 pr-4 pl-8 text-base text-[#fbf6ed] placeholder:text-[#7e6d77] outline-none transition focus:border-[#e6c999]/60 sm:text-sm"
               />
             </div>
             {cleanPreview ? (
@@ -198,7 +198,7 @@ export function AuthForm({ turnstileSiteKey }: AuthFormProps) {
               placeholder="Mínimo 8 caracteres"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-2xl border border-white/10 bg-[#1a1017] px-4 py-3 text-sm text-[#fbf6ed] placeholder:text-[#7e6d77] outline-none transition focus:border-[#e6c999]/60"
+              className="w-full rounded-2xl border border-white/10 bg-[#1a1017] px-4 py-3 text-base text-[#fbf6ed] placeholder:text-[#7e6d77] outline-none transition focus:border-[#e6c999]/60 sm:text-sm"
             />
             {mode === "cadastro" && (
               <p className="mt-1.5 text-[11px] text-[#9c8995]">
@@ -208,11 +208,11 @@ export function AuthForm({ turnstileSiteKey }: AuthFormProps) {
           </div>
 
           {turnstileSiteKey ? (
-            <div className="flex justify-center pt-1">
+            <div className="w-full overflow-hidden pt-1">
               <Turnstile
                 ref={turnstileRef}
                 siteKey={turnstileSiteKey}
-                options={{ theme: "dark" }}
+                options={{ theme: "dark", size: "flexible" }}
                 onSuccess={(token) => setTurnstileToken(token)}
                 onExpire={() => setTurnstileToken("")}
                 onError={() => {

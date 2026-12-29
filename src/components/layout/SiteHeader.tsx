@@ -24,7 +24,7 @@ async function HeaderAuthActions() {
 
   return (
     <>
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 items-center gap-2">
         {user ? (
           <>
             <Link
@@ -34,7 +34,7 @@ async function HeaderAuthActions() {
               <BookOpen className="h-3.5 w-3.5" />
               <span>Meu Álbum</span>
             </Link>
-            <span className="max-w-[120px] truncate rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-xs text-[#e7d8be]">
+            <span className="max-w-[105px] truncate rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-xs text-[#e7d8be] sm:max-w-[150px]">
               @{user.tiktok_handle}
             </span>
             <LogoutButton />
@@ -42,7 +42,7 @@ async function HeaderAuthActions() {
         ) : (
           <Link
             href="/entrar"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#f3ead6] px-3.5 py-1.5 text-xs font-bold text-[#1c1218] transition hover:bg-white"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#f3ead6] px-3.5 py-1.5 text-xs font-bold text-[#1c1218] transition hover:bg-white"
           >
             <LogIn className="h-3.5 w-3.5" />
             <span>Entrar</span>

@@ -245,7 +245,7 @@ export function TrocaMural({ data }: TrocaMuralProps) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar carta ou @usuario..."
-              className="w-full rounded-full border border-white/10 bg-[#1c1219] py-2 pr-4 pl-9 text-sm text-[#fbf6ed] placeholder:text-[#8f7c88] outline-none focus:border-[#e6c999]/60"
+              className="w-full rounded-full border border-white/10 bg-[#1c1219] py-2 pr-4 pl-9 text-base text-[#fbf6ed] placeholder:text-[#8f7c88] outline-none focus:border-[#e6c999]/60 sm:text-sm"
             />
           </div>
 
@@ -325,7 +325,7 @@ export function TrocaMural({ data }: TrocaMuralProps) {
                   key={fig.id}
                   type="button"
                   onClick={() => setSelectedCard(fig)}
-                  className="group flex flex-col items-center text-left transition active:scale-[0.96]"
+                  className="group flex touch-manipulation select-none flex-col items-center text-left transition active:scale-[0.96]"
                 >
                   <div className="relative w-full">
                     <div
@@ -417,7 +417,7 @@ export function TrocaMural({ data }: TrocaMuralProps) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[82vh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-white/15 bg-[#231620] shadow-2xl sm:rounded-[28px]"
+            className="flex max-h-[85dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-white/15 bg-[#231620] shadow-2xl sm:rounded-[28px]"
           >
             {/* Alça visual mobile */}
             <div className="flex justify-center pt-3 sm:hidden">
@@ -462,7 +462,7 @@ export function TrocaMural({ data }: TrocaMuralProps) {
             </div>
 
             {/* Lista de pessoas com repetida */}
-            <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
+            <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
               {selectedOffers.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-6 text-center">
                   <p className="text-sm font-semibold text-[#e6d8e0]">

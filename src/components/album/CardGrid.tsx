@@ -225,7 +225,7 @@ export function CardGrid({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar carta por nome ou #..."
-              className="w-full rounded-full border border-white/10 bg-[#1c1219] py-2 pr-4 pl-9 text-sm text-[#fbf6ed] placeholder:text-[#8f7c88] outline-none focus:border-[#e6c999]/60"
+              className="w-full rounded-full border border-white/10 bg-[#1c1219] py-2 pr-4 pl-9 text-base text-[#fbf6ed] placeholder:text-[#8f7c88] outline-none focus:border-[#e6c999]/60 sm:text-sm"
             />
           </div>
 
@@ -294,7 +294,7 @@ export function CardGrid({
                       disabled={isSaving || qty >= 99}
                       onClick={() => updateQuantity(fig.id, qty + 1)}
                       aria-label={`Adicionar 1 unidade de ${fig.nome} (atual: ${qty})`}
-                      className={`group relative flex aspect-[3/4] w-full flex-col justify-between overflow-hidden rounded-xl border bg-gradient-to-b p-2 text-left transition duration-150 active:scale-[0.96] ${
+                      className={`group relative flex aspect-[3/4] w-full touch-manipulation select-none flex-col justify-between overflow-hidden rounded-xl border bg-gradient-to-b p-2 text-left transition duration-150 active:scale-[0.96] ${
                         meta.cardGradient
                       } ${
                         isOwned
@@ -364,7 +364,7 @@ export function CardGrid({
                           updateQuantity(fig.id, qty - 1);
                         }}
                         aria-label={`Diminuir quantidade de ${fig.nome}`}
-                        className="absolute -top-1.5 -left-1.5 z-20 flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-[#1a1017] text-[#f3ead6] shadow-md transition active:scale-90 hover:bg-[#3a2534]"
+                        className="absolute -top-2 -left-2 z-20 flex h-7 w-7 touch-manipulation items-center justify-center rounded-full border border-white/25 bg-[#1a1017] text-[#f3ead6] shadow-md transition active:scale-90 hover:bg-[#3a2534]"
                       >
                         <Minus className="h-3.5 w-3.5" />
                       </button>

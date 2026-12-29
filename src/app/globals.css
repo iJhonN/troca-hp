@@ -15,16 +15,20 @@
 html {
   background-color: #170f15;
   color-scheme: dark;
+  overflow-x: clip;
 }
 
 body {
-  background: radial-gradient(
-      120% 60% at 50% 0%,
-      #341e2e 0%,
-      #1e121b 45%,
-      #140c12 100%
-    )
-    fixed;
+  background-color: #140c12;
+  background-image: radial-gradient(
+    120% 55% at 50% 0%,
+    #341e2e 0%,
+    #1e121b 45%,
+    #140c12 100%
+  );
+  background-repeat: no-repeat;
+  min-height: 100dvh;
+  overflow-x: clip;
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   -webkit-tap-highlight-color: transparent;
