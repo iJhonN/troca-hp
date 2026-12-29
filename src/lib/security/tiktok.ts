@@ -10,5 +10,5 @@ export function isValidTikTokHandle(handle: string): boolean {
 
 export function handleToSyntheticEmail(handle: string): string {
   const normalized = normalizeTikTokHandle(handle);
-  return `${normalized}@tiktok.troca.local`;
+  return `${normalized}@tiktok.trocacards.app`;
 }

@@ -85,15 +85,48 @@ export async function POST(request: NextRequest) {
   });
 
   if (signUpError) {
+    console.error("[cadastro] Supabase signUp error:", {
+      code: signUpError.code,
+      message: signUpError.message,
+      status: signUpError.status,
+    });
+
     const msg = signUpError.message.toLowerCase();
-    if (msg.includes("already registered") || msg.includes("already exists")) {
+    if (
+      signUpError.code === "user_already_exists" ||
+      msg.includes("already registered") ||
+      msg.includes("already exists")
+    ) {
       return NextResponse.json(
         { error: "Este @ do TikTok já está cadastrado. Tente fazer login." },
         { status: 409 }
       );
     }
+
+    if (signUpError.code === "weak_password" || msg.includes("password")) {
+      return NextResponse.json(
+        { error: "A senha não atende aos requisitos mínimos de segurança." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      signUpError.code === "over_email_send_rate_limit" ||
+      msg.includes("rate limit")
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "Muitas tentativas em sequência. Aguarde um momento e tente novamente (verifique se 'Confirm email' está desativado no Supabase).",
+        },
+        { status: 429 }
+      );
+    }
+
     return NextResponse.json(
-      { error: "Não foi possível criar a conta. Tente novamente." },
+      {
+        error: `Não foi possível criar a conta (${signUpError.code ?? signUpError.message}).`,
+      },
       { status: 400 }
     );
   }
