@@ -9,6 +9,15 @@ export async function proxy(request: NextRequest) {
     return supabaseResponse;
   }
 
+  // Visitantes sem cookie de sessão não precisam fazer round-trip ao Supabase Auth
+  const hasSupabaseCookie = request.cookies
+    .getAll()
+    .some((cookie) => cookie.name.startsWith("sb-"));
+
+  if (!hasSupabaseCookie) {
+    return supabaseResponse;
+  }
+
   const { url, anonKey } = getSupabaseEnv();
 
   const supabase = createServerClient(url, anonKey, {
@@ -28,7 +37,7 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  // Atualiza a sessão se necessário (sem bloquear rotas públicas)
+  // Atualiza o token de sessão apenas para usuários autenticados
   await supabase.auth.getUser();
 
   return supabaseResponse;

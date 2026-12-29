@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -120,6 +121,8 @@ export async function PUT(request: NextRequest) {
       );
     }
   }
+
+  revalidateTag("mural", "max");
 
   return NextResponse.json({ ok: true });
 }
