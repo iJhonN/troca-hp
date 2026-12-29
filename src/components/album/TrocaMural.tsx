@@ -488,29 +488,41 @@ export function TrocaMural({ data }: TrocaMuralProps) {
                       key={offer.user_id}
                       className="rounded-2xl border border-white/10 bg-[#191017] p-3.5"
                     >
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center justify-between gap-2.5">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#f4c96b]/30 bg-gradient-to-br from-[#3e2637] to-[#23151f] font-mono text-xs font-extrabold text-[#f4d48c] uppercase"
+                          >
+                            {offer.tiktok_handle.slice(0, 2)}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate font-mono text-sm font-bold text-[#fbf6ed]">
+                              @{offer.tiktok_handle}
+                            </p>
+                            <span className="inline-block text-[11px] font-semibold text-[#f4d48c]">
+                              +{offer.repetidas}{" "}
+                              {offer.repetidas === 1 ? "repetida" : "repetidas"}
+                            </span>
+                          </div>
+                        </div>
+
                         <a
                           href={`https://www.tiktok.com/@${offer.tiktok_handle}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-w-0 items-center gap-1.5 font-mono text-sm font-bold text-[#fbf6ed] hover:text-[#f4d48c]"
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#f4c96b]/35 bg-[#f4c96b]/10 px-3 py-1.5 text-xs font-bold text-[#f4d48c] transition active:scale-[0.97] hover:bg-[#f4c96b]/20"
                         >
-                          <span className="truncate">
-                            @{offer.tiktok_handle}
-                          </span>
-                          <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-60" />
+                          <span>Abrir perfil</span>
+                          <ExternalLink className="h-3.5 w-3.5" />
                         </a>
-                        <span className="shrink-0 rounded-full bg-[#f4c96b]/15 px-2.5 py-0.5 text-xs font-bold text-[#f4d48c]">
-                          +{offer.repetidas}{" "}
-                          {offer.repetidas === 1 ? "repetida" : "repetidas"}
-                        </span>
                       </div>
 
                       <div className="mt-3 grid grid-cols-2 gap-2">
                         <button
                           type="button"
                           onClick={() => copyText(msgKey, dmMsg)}
-                          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#f3ead6] px-3 py-2 text-xs font-bold text-[#1c1218] transition active:scale-[0.98] hover:bg-white"
+                          className="inline-flex touch-manipulation items-center justify-center gap-1.5 rounded-full bg-[#f3ead6] px-3 py-2 text-xs font-bold text-[#1c1218] transition active:scale-[0.98] hover:bg-white"
                         >
                           {copiedKey === msgKey ? (
                             <>
@@ -530,7 +542,7 @@ export function TrocaMural({ data }: TrocaMuralProps) {
                           onClick={() =>
                             copyText(handleKey, `@${offer.tiktok_handle}`)
                           }
-                          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-[#f3ead6] transition active:scale-[0.98] hover:bg-white/10"
+                          className="inline-flex touch-manipulation items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-[#f3ead6] transition active:scale-[0.98] hover:bg-white/10"
                         >
                           {copiedKey === handleKey ? (
                             <>
