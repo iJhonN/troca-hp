@@ -29,9 +29,10 @@ function extractHandle(perfis: AlbumWithPerfilRow["perfis"]): string | null {
   return perfis.tiktok_handle ?? null;
 }
 
+// Catálogo fixo das 44 cartas: fica em cache até revalidação manual
 export async function getFigurinhasCatalog(): Promise<Figurinha[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("max");
   cacheTag("figurinhas");
 
   if (!isSupabaseConfigured()) {
@@ -47,12 +48,13 @@ export async function getFigurinhasCatalog(): Promise<Figurinha[]> {
   return (data ?? []) as Figurinha[];
 }
 
+// Mural público (ofertas + total de colecionadores): fica em cache até alguém atualizar álbum ou cadastrar conta
 export async function getPublicMuralSnapshot(): Promise<{
   ofertas: OfertaTroca[];
   totalColecionadores: number;
 }> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("max");
   cacheTag("mural");
 
   if (!isSupabaseConfigured()) {
@@ -89,6 +91,32 @@ export async function getPublicMuralSnapshot(): Promise<{
     ofertas,
     totalColecionadores: perfisCountRes.count ?? 0,
   };
+}
+
+// Álbum individual do usuário: fica em cache até esse usuário editar uma carta
+export async function getUserAlbumCached(
+  userId: string
+): Promise<Record<number, number>> {
+  "use cache";
+  cacheLife("max");
+  cacheTag(`album:${userId}`);
+
+  if (!isSupabaseConfigured()) {
+    return {};
+  }
+
+  const supabase = createPublicClient();
+  const { data } = await supabase
+    .from("album_usuario")
+    .select("figurinha_id, quantidade")
+    .eq("user_id", userId);
+
+  const album: Record<number, number> = {};
+  for (const row of data ?? []) {
+    album[row.figurinha_id] = row.quantidade;
+  }
+
+  return album;
 }
 
 // React.cache() deduplica a verificação de sessão entre Header, BottomNav e Página na mesma requisição
@@ -156,18 +184,9 @@ export async function getMuralData(): Promise<MuralData> {
     getCurrentUserWithProfile(),
   ]);
 
-  const userAlbum: Record<number, number> = {};
-  if (currentUser) {
-    const supabase = await createClient();
-    const { data: myRows } = await supabase
-      .from("album_usuario")
-      .select("figurinha_id, quantidade")
-      .eq("user_id", currentUser.id);
-
-    for (const row of myRows ?? []) {
-      userAlbum[row.figurinha_id] = row.quantidade;
-    }
-  }
+  const userAlbum = currentUser
+    ? await getUserAlbumCached(currentUser.id)
+    : {};
 
   return {
     configured: true,
@@ -208,16 +227,7 @@ export async function getMeuAlbumData(): Promise<{
     };
   }
 
-  const supabase = await createClient();
-  const { data: albumRows } = await supabase
-    .from("album_usuario")
-    .select("figurinha_id, quantidade")
-    .eq("user_id", currentUser.id);
-
-  const userAlbum: Record<number, number> = {};
-  for (const row of albumRows ?? []) {
-    userAlbum[row.figurinha_id] = row.quantidade;
-  }
+  const userAlbum = await getUserAlbumCached(currentUser.id);
 
   return {
     configured: true,

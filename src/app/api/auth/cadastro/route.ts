@@ -161,7 +161,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  revalidateTag("mural", "max");
+  revalidateTag("mural", { expire: 0 });
 
   return NextResponse.json(
     {

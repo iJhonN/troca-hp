@@ -122,7 +122,9 @@ export async function PUT(request: NextRequest) {
     }
   }
 
-  revalidateTag("mural", "max");
+  // Invalida imediatamente o cache do álbum do usuário e do mural público
+  revalidateTag(`album:${user.id}`, { expire: 0 });
+  revalidateTag("mural", { expire: 0 });
 
   return NextResponse.json({ ok: true });
 }
